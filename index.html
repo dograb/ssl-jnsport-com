@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简明指南 · 江南体育</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f4f8;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.75;
+      color: #1e2a3a;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #0b1a2b 0%, #1a2f44 100%);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      color: #e5edf5;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #3f9bff, #6fc3ff, #3f9bff);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #b0c8e0;
+      max-width: 580px;
+      margin: 0 auto;
+      font-weight: 350;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 4rem;
+    }
+
+    .entry-sentence {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #1e3a5f;
+      border-left: 5px solid #3f9bff;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .lead {
+      margin-bottom: 2.4rem;
+      font-size: 1.05rem;
+    }
+
+    .lead p {
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-list {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 2rem 1.6rem;
+      box-shadow: 0 4px 20px rgba(0, 20, 40, 0.06);
+      margin: 2.2rem 0 2.8rem;
+    }
+
+    .feature-list h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.6rem;
+      color: #0b1a2b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature-list h3::before {
+      content: '▍';
+      color: #3f9bff;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .feature-item .num {
+      background: #eaf1fb;
+      color: #1e3a5f;
+      font-weight: 600;
+      min-width: 2rem;
+      height: 2rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .feature-item .text {
+      font-size: 1rem;
+    }
+
+    .note-box {
+      background: #f8faff;
+      border: 1px solid #dce6f2;
+      border-radius: 18px;
+      padding: 1.6rem 2rem;
+      margin: 2.4rem 0;
+    }
+
+    .note-box p {
+      font-size: 0.98rem;
+      color: #2c3f57;
+    }
+
+    .note-box strong {
+      color: #0b1a2b;
+    }
+
+    .faq-mini {
+      margin: 2.8rem 0 2rem;
+    }
+
+    .faq-mini h4 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #1e3a5f;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item .q {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #0b1a2b;
+    }
+
+    .faq-item .a {
+      font-size: 0.96rem;
+      color: #3e4f62;
+      padding-left: 1.2rem;
+      border-left: 2px solid #cfdbe8;
+    }
+
+    .ending {
+      margin-top: 2.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #dce3ed;
+      font-size: 1rem;
+      color: #38506b;
+      text-align: center;
+    }
+
+    .ending a {
+      color: #1a6fc4;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .ending a:hover {
+      border-bottom-color: #1a6fc4;
+    }
+
+    .inline-link {
+      color: #1a6fc4;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px dotted #b0c8e0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .inline-link:hover {
+      border-bottom-color: #1a6fc4;
+      color: #0d4f8c;
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 3.4rem 1rem 3rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .container {
+        padding: 1.8rem 1rem 3rem;
+      }
+      .feature-list {
+        padding: 1.6rem 1.2rem 1.2rem;
+      }
+      .entry-sentence {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 深色头图 -->
+  <header class="hero">
+    <h1>江南体育 · 简明指南</h1>
+    <p class="sub">从起点到日常，一份平实、可参考的访问说明</p>
+  </header>
+
+  <!-- 正文区 -->
+  <main class="container">
+
+    <!-- 开场短句 -->
+    <div class="entry-sentence">
+      无论你是第一次了解，还是想重新梳理使用节奏，这篇整理都基于实际结构。
+    </div>
+
+    <!-- 承接段落 -->
+    <div class="lead">
+      <p>
+        许多人在寻找体育相关内容时，会希望有一个清晰、稳定的起点。<a href="https://ssl-jnsport.com" class="inline-link">江南体育</a> 所搭建的信息框架，正是围绕这种需求展开。它并不承诺超出常规的体验，而是将功能模块、内容分类和访问流程整理得相对完整，让使用者能更快找到自己关心的部分。
+      </p>
+      <p>
+        以下内容整理了它的主要特点、访问前的注意事项，以及一些常见疑问的简要回答。这些信息均来自公开可查的结构描述与常规使用逻辑，不包含未经核实的推测。
+      </p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="feature-list">
+      <h3>特点梳理</h3>
+
+      <div class="feature-item">
+        <span class="num">1</span>
+        <span class="text"><strong>模块化分类</strong> — 内容按体育项目、赛事动态、社区互动等维度划分，减少信息混杂，便于按兴趣浏览。</span>
+      </div>
+
+      <div class="feature-item">
+        <span class="num">2</span>
+        <span class="text"><strong>界面响应适配</strong> — 在手机、平板与桌面端均有对应的布局调整，菜单与阅读区域会随屏幕尺寸变化，避免过度缩放或内容溢出。</span>
+      </div>
+
+      <div class="feature-item">
+        <span class="num">3</span>
+        <span class="text"><strong>访问流程简洁</strong> — 从首页到各栏目层级不多，关键入口保持清晰标注，对初次使用者较为友好。</span>
+      </div>
+
+      <div class="feature-item">
+        <span class="num">4</span>
+        <span class="text"><strong>信息更新节奏稳定</strong> — 内容维护有相对固定的周期，不是一次性填充后搁置，适合长期关注体育资讯的用户。</span>
+      </div>
+    </div>
+
+    <!-- 访问提醒 / 温和提示 -->
+    <div class="note-box">
+      <p>
+        <strong>访问提醒：</strong> 使用任何网站时，都建议先确认网络环境稳定，并留意浏览器地址栏的域名是否正确。<br>
+        对 <a href="https://ssl-jnsport.com" class="inline-link">江南体育</a> 而言，直接通过官方域名访问是最可靠的方式。如果遇到页面加载异常，可稍后重试或检查本地网络设置。此外，对于个人账户相关信息，请务必通过站内正规路径操作，避免向第三方透露验证信息。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+      <h4>常见疑问摘要</h4>
+
+      <div class="faq-item">
+        <div class="q">▪ 是否需要注册才能浏览大部分内容？</div>
+        <div class="a">公开栏目通常可直接阅览，部分互动或个性化功能会要求注册。具体入口在页面右上角或菜单内。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">▪ 内容更新频率大概怎样？</div>
+        <div class="a">赛事期间更新较为密集，日常状态下每周有数次内容补充。首页会显示最近更新的条目。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">▪ 移动端体验如何？</div>
+        <div class="a">页面经过适配，阅读区宽度、按钮大小、导航折叠都针对触屏做了调整，日常使用流畅。</div>
+      </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="ending">
+      <p>
+        整理这些内容，是希望为关注体育的朋友提供一份平实的参照。<br>
+        如果你需要更具体的操作指引，可以前往 <a href="https://ssl-jnsport.com">江南体育</a> 直接浏览，那里有更完整的模块等待探索。
+      </p>
+      <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #6f849b;">
+        2025 · 简明指南 · 仅作信息整理
+      </p>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dograb.github.io/ssl-jnsport-com/sitemap.xml
